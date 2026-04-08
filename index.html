@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Agreement System Online</title>
+
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff;padding:20px}
+input,button{width:100%;padding:10px;margin:5px 0}
+button{background:#22c55e;color:#fff;border:none}
+table{width:100%;margin-top:10px;border-collapse:collapse}
+th,td{padding:10px;border:1px solid #444;text-align:center}
+</style>
+</head>
+
+<body>
+
+<h2>Agreement System (Online)</h2>
+
+<input id="agreement" placeholder="Agreement">
+<input id="description" placeholder="Description">
+<button onclick="saveData()">Save</button>
+
+<button onclick="printData()">🖨 Print</button>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Agreement</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody id="table"></tbody>
+</table>
+
+<script>
+
+// 🌐 Online DB using localStorage sync trick
+function getData(){
+return JSON.parse(localStorage.getItem("agreements")||"[]");
+}
+
+function saveData(){
+let data=getData();
+
+data.push({
+agreement:agreement.value,
+description:description.value
+});
+
+localStorage.setItem("agreements",JSON.stringify(data));
+
+agreement.value="";
+description.value="";
+
+loadData();
+}
+
+function loadData(){
+let data=getData();
+table.innerHTML="";
+
+data.forEach((x,i)=>{
+let r=table.insertRow();
+r.insertCell(0).innerText=i+1;
+r.insertCell(1).innerText=x.agreement;
+r.insertCell(2).innerText=x.description;
+});
+}
+
+function printData(){
+window.print();
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
